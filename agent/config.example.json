@@ -1,0 +1,13 @@
+{
+  "server_url": "https://your-api-service.onrender.com",
+  "agent_id": "replace-with-the-device-id-from-the-dashboard",
+  "api_key": "replace-with-the-one-time-device-key",
+  "interval_seconds": 10,
+  "batch_size": 200,
+  "windows_logs": ["System", "Application"],
+  "linux_files": [
+    {"path": "/var/log/syslog", "source_type": "linux_syslog"},
+    {"path": "/var/log/auth.log", "source_type": "linux_auth"}
+  ],
+  "app_logs": []
+}

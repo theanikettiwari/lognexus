@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: lognexus-api
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r backend/requirements.txt
+    startCommand: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: LOGNEXUS_CORS
+        sync: false
+      - key: LOGNEXUS_SECRET
+        generateValue: true
+      - key: LOGNEXUS_API_KEY
+        generateValue: true
+      - key: LOGNEXUS_ADMIN_PASSWORD
+        generateValue: true
+      - key: LOGNEXUS_VIEWER_PASSWORD
+        generateValue: true
+      - key: LOGNEXUS_ALLOW_SIGNUP
+        value: "true"

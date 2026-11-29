@@ -1,0 +1,27 @@
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+
+# Frontend
+**/node_modules/
+**/dist/
+**/build/
+
+# Local data and credentials
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/.env
+**/.env.*
+!**/.env.example
+agent/config.json
+agent/device-*.json
+agent/agent_state*.json
+
+# Local output
+**/*.log
+.coverage
+coverage/
